@@ -1,10 +1,16 @@
 from sqlalchemy import Column, Integer, String, Float
-from .database import Base
+from app.db.database import Base
+
 
 class Address(Base):
+    """
+    Database model representing an address entry.
+    """
+
     __tablename__ = "addresses"
 
     id = Column(Integer, primary_key=True, index=True)
+
     name = Column(String, nullable=False)
     street = Column(String, nullable=False)
     city = Column(String, nullable=False)
